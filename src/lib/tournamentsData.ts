@@ -13,7 +13,9 @@ export type TieResult = {
 export type TournamentSinglesTie = TieResult & {
   id: string;
   player1: string;
-  player2: string;
+  // Omit player2 and set `bye: true` when player1 goes straight through.
+  player2?: string;
+  bye?: boolean;
 };
 
 export type TournamentDoublesTie = TieResult & {
@@ -23,6 +25,9 @@ export type TournamentDoublesTie = TieResult & {
 };
 
 export const tournamentRound1Deadline = "2026-11-21"; // 1 month from the draw, not 2 weeks
+
+// Set to an ISO date (e.g. "2026-12-19") once the league confirms it.
+export const tournamentRound2Deadline: string | undefined = undefined;
 
 export const tournamentEntryFees = { singles: 3, doubles: 5 };
 
@@ -64,4 +69,50 @@ export const tournamentDoublesRound1: TournamentDoublesTie[] = [
   { id: "d7a", pair1: ["Andy Saddington", "Rob Barker"], pair2: ["Jamie Saddington", "Carl Simpson"], winner: 1, score: "2-0" },
   { id: "d3a", pair1: ["Remi Sadio", "John Robertson"], pair2: ["Paul Saddington", "Ade Naylor"], winner: 2, score: "2-1" },
   { id: "d7b", pair1: ["Paul Dear", "Cam Saddington"], pair2: ["Mikie Hone", "Sam Mcall"], winner: 2, score: "2-1" },
+];
+
+// Round 2 — draw published 28 Nov 2026.
+export const tournamentSinglesRound2: TournamentSinglesTie[] = [
+  { id: "s2-1", player1: "Ollie Webb", player2: "Lawrence Allison" },
+  { id: "s2-2", player1: "John Robertson", player2: "Wayne Bloxham" },
+  { id: "s2-3", player1: "Sam Mcall", player2: "Jamie Saddington" },
+  { id: "s2-4", player1: "Graeme Douglas", player2: "Will Howe" },
+  { id: "s2-5", player1: "Craig Guest", player2: "Rhys Hughes" },
+  { id: "s2-6", player1: "Leanne Robbins", player2: "Stuart Saddington" },
+  { id: "s2-7", player1: "Aaron Simpson", player2: "Scott Webb" },
+  { id: "s2-8", player1: "Mel Guest", player2: "Carl Simpson" },
+  { id: "s2-9", player1: "Mark Roberts", player2: "Cam Saddington" },
+  { id: "s2-10", player1: "Ian Saddington", bye: true, winner: 1 },
+];
+
+export const tournamentDoublesRound2: TournamentDoublesTie[] = [
+  { id: "d2-1", pair1: ["Graeme Douglas", "Nigel Rose"], pair2: ["Ian Saddington", "Melvin Ward"] },
+  { id: "d2-2", pair1: ["Stuart Saddington", "Craig Ward"], pair2: ["Nigel Halmshaw", "Rob Stimson"] },
+  { id: "d2-3", pair1: ["Rhys Hughes", "Dave Wildman"], pair2: ["Wayne Bloxham", "Shaun Bennett"] },
+  { id: "d2-4", pair1: ["Andy Saddington", "Rob Barker"], pair2: ["Ollie Webb", "Will Howe"] },
+  { id: "d2-5", pair1: ["Mikie Hone", "Sam Mcall"], pair2: ["Mel Guest", "Steve Brown"] },
+  { id: "d2-6", pair1: ["Paul Saddington", "Ade Naylor"], pair2: ["Mark Roberts", "Mo Bateman"] },
+];
+
+export type TournamentRound = {
+  name: string;
+  deadline?: string;
+  singles: TournamentSinglesTie[];
+  doubles: TournamentDoublesTie[];
+};
+
+// Oldest first; the last round is the current one and opens by default.
+export const tournamentRounds: TournamentRound[] = [
+  {
+    name: "Round 1",
+    deadline: tournamentRound1Deadline,
+    singles: tournamentSinglesRound1,
+    doubles: tournamentDoublesRound1,
+  },
+  {
+    name: "Round 2",
+    deadline: tournamentRound2Deadline,
+    singles: tournamentSinglesRound2,
+    doubles: tournamentDoublesRound2,
+  },
 ];
