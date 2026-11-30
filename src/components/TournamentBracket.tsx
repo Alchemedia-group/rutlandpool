@@ -1,41 +1,55 @@
 "use client";
 
 import { useState } from "react";
-import type { TournamentDoublesTie, TournamentSinglesTie } from "@/lib/tournamentsData";
+import type { TournamentRound } from "@/lib/tournamentsData";
 
-export function TournamentBracket({
-  singles,
-  doubles,
-}: {
-  singles: TournamentSinglesTie[];
-  doubles: TournamentDoublesTie[];
-}) {
+export function TournamentBracket({ rounds }: { rounds: TournamentRound[] }) {
   const [tab, setTab] = useState<"singles" | "doubles">("singles");
+  const [roundIdx, setRoundIdx] = useState(rounds.length - 1);
+  const round = rounds[roundIdx];
+  const { singles, doubles } = round;
+  const singlesPlayers = singles.reduce((n, t) => n + (t.bye ? 1 : 2), 0);
 
   return (
     <div>
-      <div className="flex gap-2" role="tablist" aria-label="Tournament">
-        <TabButton active={tab === "singles"} onClick={() => setTab("singles")}>
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Round">
+        {rounds.map((r, i) => (
+          <TabButton key={r.name} active={i === roundIdx} onClick={() => setRoundIdx(i)}>
+            {r.name}
+          </TabButton>
+        ))}
+      </div>
+
+      <div className="mt-3 flex gap-2" role="tablist" aria-label="Tournament">
+        <TabButton active={tab === "singles"} onClick={() => setTab("singles")} subtle>
           Singles <span className="font-normal opacity-70">· {singles.length}</span>
         </TabButton>
-        <TabButton active={tab === "doubles"} onClick={() => setTab("doubles")}>
+        <TabButton active={tab === "doubles"} onClick={() => setTab("doubles")} subtle>
           Doubles <span className="font-normal opacity-70">· {doubles.length}</span>
         </TabButton>
       </div>
 
       <div className="mt-4 flex items-baseline justify-between border-b border-ink/10 pb-2">
         <h2 className="font-display text-lg font-bold">
-          {tab === "singles" ? "Singles" : "Doubles"} · Round 1
+          {tab === "singles" ? "Singles" : "Doubles"} · {round.name}
         </h2>
         <span className="text-sm text-ink/50">
-          {tab === "singles" ? `${singles.length * 2} players` : `${doubles.length * 2} pairs`}
+          {tab === "singles" ? `${singlesPlayers} players` : `${doubles.length * 2} pairs`}
         </span>
       </div>
 
       {tab === "singles" ? (
         <ul className="divide-y divide-ink/10">
           {singles.map((tie, i) => (
-            <TieRow key={tie.id} num={i + 1} a={tie.player1} b={tie.player2} winner={tie.winner} score={tie.score} />
+            <TieRow
+              key={tie.id}
+              num={i + 1}
+              a={tie.player1}
+              b={tie.player2}
+              bye={tie.bye}
+              winner={tie.winner}
+              score={tie.score}
+            />
           ))}
         </ul>
       ) : (
@@ -59,12 +73,17 @@ export function TournamentBracket({
 function TabButton({
   active,
   onClick,
+  subtle,
   children,
 }: {
   active: boolean;
   onClick: () => void;
+  subtle?: boolean;
   children: React.ReactNode;
 }) {
+  const activeClass = subtle
+    ? "border-felt-dark bg-felt-dark/10 text-felt-dark"
+    : "border-felt-dark bg-felt-dark text-white";
   return (
     <button
       type="button"
@@ -73,7 +92,7 @@ function TabButton({
       onClick={onClick}
       className={`rounded border px-4 py-1.5 font-display text-sm font-bold transition ${
         active
-          ? "border-felt-dark bg-felt-dark text-white"
+          ? activeClass
           : "border-ink/15 text-ink/60 hover:border-felt-dark hover:text-felt-dark"
       }`}
     >
@@ -86,15 +105,29 @@ function TieRow({
   num,
   a,
   b,
+  bye,
   winner,
   score,
 }: {
   num: number;
   a: string;
-  b: string;
+  b?: string;
+  bye?: boolean;
   winner?: 1 | 2;
   score?: string;
 }) {
+  if (bye) {
+    return (
+      <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
+        <span className="w-5 shrink-0 text-xs font-semibold text-ink/40">{num}</span>
+        <span className="min-w-0 flex-1 basis-32 font-bold text-felt-dark">{a}</span>
+        <span className="ml-auto shrink-0 rounded border border-gold px-3 py-1 font-display text-xs font-bold text-gold">
+          Bye
+        </span>
+      </li>
+    );
+  }
+
   const nameClass = (side: 1 | 2) =>
     winner === undefined
       ? "font-medium"
