@@ -75,7 +75,7 @@ export const tournamentDoublesRound1: TournamentDoublesTie[] = [
 export const tournamentSinglesRound2: TournamentSinglesTie[] = [
   { id: "s2-1", player1: "Ollie Webb", player2: "Lawrence Allison" },
   { id: "s2-2", player1: "John Robertson", player2: "Wayne Bloxham" },
-  { id: "s2-3", player1: "Sam Mcall", player2: "Jamie Saddington" },
+  { id: "s2-3", player1: "Sam Mcall", player2: "Jamie Saddington", winner: 1, score: "2-0" },
   { id: "s2-4", player1: "Graeme Douglas", player2: "Will Howe" },
   { id: "s2-5", player1: "Craig Guest", player2: "Rhys Hughes" },
   { id: "s2-6", player1: "Leanne Robbins", player2: "Stuart Saddington" },
@@ -91,7 +91,7 @@ export const tournamentDoublesRound2: TournamentDoublesTie[] = [
   { id: "d2-3", pair1: ["Rhys Hughes", "Dave Wildman"], pair2: ["Wayne Bloxham", "Shaun Bennett"] },
   { id: "d2-4", pair1: ["Andy Saddington", "Rob Barker"], pair2: ["Ollie Webb", "Will Howe"] },
   { id: "d2-5", pair1: ["Mikie Hone", "Sam Mcall"], pair2: ["Mel Guest", "Steve Brown"] },
-  { id: "d2-6", pair1: ["Paul Saddington", "Ade Naylor"], pair2: ["Mark Roberts", "Mo Bateman"] },
+  { id: "d2-6", pair1: ["Paul Saddington", "Ade Naylor"], pair2: ["Mark Roberts", "Mo Bateman"], winner: 1, score: "2-0" },
 ];
 
 export type TournamentRound = {
