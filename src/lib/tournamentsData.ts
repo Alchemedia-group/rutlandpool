@@ -78,7 +78,7 @@ export const tournamentSinglesRound2: TournamentSinglesTie[] = [
   { id: "s2-3", player1: "Sam Mcall", player2: "Jamie Saddington", winner: 1, score: "2-0" },
   { id: "s2-4", player1: "Graeme Douglas", player2: "Will Howe" },
   { id: "s2-5", player1: "Craig Guest", player2: "Rhys Hughes" },
-  { id: "s2-6", player1: "Leanne Robbins", player2: "Stuart Saddington" },
+  { id: "s2-6", player1: "Leanne Robbins", player2: "Stuart Saddington", winner: 2, score: "2-0" },
   { id: "s2-7", player1: "Aaron Simpson", player2: "Scott Webb" },
   { id: "s2-8", player1: "Mel Guest", player2: "Carl Simpson" },
   { id: "s2-9", player1: "Mark Roberts", player2: "Cam Saddington" },
@@ -87,7 +87,7 @@ export const tournamentSinglesRound2: TournamentSinglesTie[] = [
 
 export const tournamentDoublesRound2: TournamentDoublesTie[] = [
   { id: "d2-1", pair1: ["Graeme Douglas", "Nigel Rose"], pair2: ["Ian Saddington", "Melvin Ward"] },
-  { id: "d2-2", pair1: ["Stuart Saddington", "Craig Ward"], pair2: ["Nigel Halmshaw", "Rob Stimson"] },
+  { id: "d2-2", pair1: ["Stuart Saddington", "Craig Ward"], pair2: ["Nigel Halmshaw", "Rob Stimson"], winner: 1, score: "2-0" },
   { id: "d2-3", pair1: ["Rhys Hughes", "Dave Wildman"], pair2: ["Wayne Bloxham", "Shaun Bennett"] },
   { id: "d2-4", pair1: ["Andy Saddington", "Rob Barker"], pair2: ["Ollie Webb", "Will Howe"] },
   { id: "d2-5", pair1: ["Mikie Hone", "Sam Mcall"], pair2: ["Mel Guest", "Steve Brown"] },
