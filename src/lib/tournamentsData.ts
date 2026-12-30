@@ -77,7 +77,7 @@ export const tournamentSinglesRound2: TournamentSinglesTie[] = [
   { id: "s2-2", player1: "John Robertson", player2: "Wayne Bloxham" },
   { id: "s2-3", player1: "Sam Mcall", player2: "Jamie Saddington", winner: 1, score: "2-0" },
   { id: "s2-4", player1: "Graeme Douglas", player2: "Will Howe" },
-  { id: "s2-5", player1: "Craig Guest", player2: "Rhys Hughes" },
+  { id: "s2-5", player1: "Craig Guest", player2: "Rhys Hughes", winner: 2, score: "2-1" },
   { id: "s2-6", player1: "Leanne Robbins", player2: "Stuart Saddington", winner: 2, score: "2-0" },
   { id: "s2-7", player1: "Aaron Simpson", player2: "Scott Webb" },
   { id: "s2-8", player1: "Mel Guest", player2: "Carl Simpson" },
